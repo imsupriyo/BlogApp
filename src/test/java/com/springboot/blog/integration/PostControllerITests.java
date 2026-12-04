@@ -30,7 +30,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 @AutoConfigureMockMvc
-@Sql(value = "/data.sql", executionPhase = Sql.ExecutionPhase.BEFORE_TEST_CLASS)
+@Sql(value = "/post-users.sql", executionPhase = Sql.ExecutionPhase.BEFORE_TEST_CLASS)
 class PostControllerITests {
     @Autowired
     private MockMvc mockMvc;

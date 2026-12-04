@@ -24,7 +24,7 @@ public class CommentController {
 
     @Operation(
             summary = "Create Comment REST API",
-            description = "Create Comment REST API is used to add a comment to a post"
+            description = "Adds a comment to the post and records the signed-in account as its author."
     )
     @ApiResponse(
             responseCode = "201",
@@ -67,13 +67,13 @@ public class CommentController {
 
     @Operation(
             summary = "Update Comment REST API",
-            description = "Update Comment REST API is used to update "
-                    + "a comment and store it into the database"
+            description = "Updates a comment. Requires the comment author or an administrator."
     )
     @ApiResponse(
             responseCode = "200",
             description = "Http Status 200 SUCCESS"
     )
+    @ApiResponse(responseCode = "403", description = "The signed-in account cannot edit this comment")
     @PutMapping("/{postId}/comments/{commentId}")
     public ResponseEntity<CommentDTO> updateByCommentId(@PathVariable("postId") long postId,
                                                       @PathVariable("commentId") long commentId,
@@ -83,13 +83,13 @@ public class CommentController {
 
     @Operation(
             summary = "Delete Comment REST API",
-            description = "Delete Comments REST API is used to delete "
-                    + "a comment from the database"
+            description = "Deletes a comment. Requires the comment author or an administrator."
     )
     @ApiResponse(
             responseCode = "200",
             description = "Http Status 200 SUCCESS"
     )
+    @ApiResponse(responseCode = "403", description = "The signed-in account cannot delete this comment")
     @DeleteMapping("/{postId}/comments/{commentId}")
     public ResponseEntity<String> deleteByCommentId(@PathVariable("postId") long postId,
                                                     @PathVariable("commentId") long commentId) {

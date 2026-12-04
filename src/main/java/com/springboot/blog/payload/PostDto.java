@@ -1,5 +1,6 @@
 package com.springboot.blog.payload;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.Size;
@@ -33,6 +34,7 @@ public class PostDto {
     private String content;
 
     @Schema(description = "Blog Post comments")
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private Set<CommentDTO> comments;
 
     @Schema(description = "Blog Post category")

@@ -9,7 +9,7 @@ import lombok.*;
 @NoArgsConstructor
 
 @Entity
-@Table(name = "comment", uniqueConstraints = @UniqueConstraint(columnNames = {"name", "email"}))
+@Table(name = "comment")
 public class Comment {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -22,6 +22,11 @@ public class Comment {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "post_id", nullable = false)
     private Post post;
+
+    // Older comments have no recorded author.
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "author_id", updatable = false)
+    private User author;
 
     @Override
     public String toString() {
